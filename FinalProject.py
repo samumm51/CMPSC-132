@@ -4,11 +4,11 @@ def game():
     found=False
     attempts=0
     allowed_attempts=12
-    def validate(x):
+    def validate(x): #determines if the number is a correct input
         if not x.isdigit():
             return False
         return 1 <= int(x) <= 100
-    def difficult():
+    def difficult(): #sets the difficulty
         nonlocal allowed_attempts, attempts, number
         raw = input("Enter 1 for Easy(12 attempts),\n2 for Medium(10 attempts),\n3 for Difficult(7 attempts): ")
         while not raw.isdigit() or int(raw) not in [1, 2, 3]:
@@ -24,12 +24,12 @@ def game():
     difficult()
     while found==False:
         raw=input("Enter guess:")
-        if not validate(raw):
+        if not validate(raw): #retries if the number is not a correct input
             print("Please enter positive whole number")
-        else:
+        else: #runs if the guess is a correct input
             guess=int(raw)
-            if allowed_attempts>attempts:
-                if guess==number:
+            if allowed_attempts>attempts: #if the user is not out of attempts
+                if guess==number: #if the guess is correct
                     attempts+=1
                     found=True
                     print(f"Correct! \n attempts: {attempts}")
@@ -53,13 +53,13 @@ def game():
                     else:
                         print("Invalid option, exiting game")
                         return
-                elif guess>number:
+                elif guess>number: #if the guess is too high
                     attempts+=1
                     print("Too High, guess again")
-                else:
+                else: #if the guess is too low
                     attempts+=1
                     print("Too Low, guess again")
-            else:
+            else: #if the user ran out of attempts
                 print(f"Out of attempts, the number was {number}")
                 print("Press 0 to play again,1 to change difficulty,2 to quit")
                 temp = input()
